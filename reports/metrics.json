@@ -1,0 +1,115 @@
+{
+  "environment": {
+    "os": "win32",
+    "python": "3.13.2",
+    "gpu": "NVIDIA GeForce RTX 2070",
+    "cuda": "12.6",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "versions": {
+      "torch": "2.14.1+cu126",
+      "datasets": "5.2.0",
+      "tokenizers": "0.23.3",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5"
+    }
+  },
+  "data": {
+    "dataset": "Salesforce/wikitext",
+    "configuration": "wikitext-103-raw-v1",
+    "original_tokenizer_sha256": "e3759e9dc41caceb95071a5420296a6441d364604f1897466b46303634f93973",
+    "regenerated_tokenizer_matches": true,
+    "splits": {
+      "train": {
+        "tokens": 20000000,
+        "scored_positions_if_evaluated_once": 19999744,
+        "stored_sha256": "87c2c87e82e58bbaeaa26fdd6f698a6d14313ed60f5e5db1310535e3d9a46fe9",
+        "regenerated_tokens": 20000000,
+        "regenerated_tokens_match": true
+      },
+      "val": {
+        "tokens": 283756,
+        "scored_positions_if_evaluated_once": 283648,
+        "stored_sha256": "688c929ea64d6c11f1c7d7002d312106f30b7d0290e195e186fed0f199ffce85",
+        "regenerated_tokens": 283756,
+        "regenerated_tokens_match": true
+      },
+      "test": {
+        "tokens": 324436,
+        "scored_positions_if_evaluated_once": 324352,
+        "stored_sha256": "fd219af9959bb00a84b3e9645e60fa420a3b57b59067663773f254179d18932f",
+        "regenerated_tokens": 324436,
+        "regenerated_tokens_match": true
+      }
+    }
+  },
+  "checks": {
+    "source_files_match_original": true,
+    "identical_initial_parameters": true,
+    "causal_prefix_invariant": true,
+    "validation_and_test_losses_reproduced": true,
+    "cuda_autocast_sdpa_operators": [
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "parameters": 2929920
+  },
+  "benchmark": {
+    "max_absolute_fp32_logits_difference": 1.430511474609375e-06,
+    "forward": {
+      "manual_ms": 5.157195999927353,
+      "sdpa_ms": 2.792160000244621,
+      "sdpa_speedup": 1.8470273907926233
+    },
+    "training_step": {
+      "manual_ms": 20.7266500001424,
+      "sdpa_ms": 14.661809999961406,
+      "sdpa_speedup": 1.4136487923521692
+    },
+    "forward_iterations": 50,
+    "training_iterations": 20,
+    "warmup_iterations": 10
+  },
+  "experiments": {
+    "manual": {
+      "checkpoint": "data/checkpoint_manual.pt",
+      "checkpoint_sha256": "f72a40a67a584e5c8f1bccca91b29675a896ce9bc3f974501a265149f1643004",
+      "trained_from_scratch": true,
+      "training_steps": 5000,
+      "optimizer_updates": 5000,
+      "amp_skipped_updates": 0,
+      "seed": 42,
+      "training_history_points": 500,
+      "first_logged_train_loss": 9.168371200561523,
+      "last_logged_train_loss": 5.475555419921875,
+      "validation_loss": 5.611425241408365,
+      "test_loss": 5.602810892422743,
+      "test_perplexity": 271.18761630262793,
+      "train_wall_seconds": 115.12531699999818,
+      "evaluate_wall_seconds": 4.896268099997542,
+      "generate_wall_seconds": 3.928631000002497
+    },
+    "sdpa": {
+      "checkpoint": "data/checkpoint_sdpa.pt",
+      "checkpoint_sha256": "5069cc76bb84d1502c08e7cc6c0136e42cbd46309df5c0dbcacccbfa86ec3e45",
+      "trained_from_scratch": true,
+      "training_steps": 5000,
+      "optimizer_updates": 5000,
+      "amp_skipped_updates": 0,
+      "seed": 42,
+      "training_history_points": 500,
+      "first_logged_train_loss": 9.16838550567627,
+      "last_logged_train_loss": 5.4756059646606445,
+      "validation_loss": 5.611441068270577,
+      "test_loss": 5.602817991161873,
+      "test_perplexity": 271.1895413996044,
+      "train_wall_seconds": 84.01357560000906,
+      "evaluate_wall_seconds": 3.5056651000049897,
+      "generate_wall_seconds": 3.7362543000053847
+    }
+  },
+  "trained_checkpoints_max_absolute_fp32_logits_difference_on_first_test_batch": 0.005858361721038818,
+  "train_script_wall_speedup": 1.3703180251262363
+}

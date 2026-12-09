@@ -1,0 +1,6 @@
+src/*.py -text
+config.yaml -text
+requirements.txt -text
+reports/** -text
+reports/*.png binary
+*.md text eol=lf
